@@ -41,6 +41,7 @@
   .card h2 { font-size: 1.05rem; color: var(--muted); font-weight: 600; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
   .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
   .card-head h2 { margin-bottom: 0; }
+  .head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .unit { background: var(--card-2); border-radius: 10px; padding: 14px 6px; text-align: center; min-width: 0; }
   .unit .num { font-size: clamp(1.5rem, 7vw, 2.6rem); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -62,6 +63,13 @@
   button { font: inherit; cursor: pointer; border: none; }
   .btn-add { padding: 12px 18px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; flex-shrink: 0; }
   .btn-add:hover { filter: brightness(1.1); }
+  .btn-untick {
+    min-height: 36px; padding: 6px 14px; border-radius: 10px;
+    background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,0.22);
+    font-size: 0.9rem; font-weight: 600;
+  }
+  .btn-untick:hover:not(:disabled) { background: rgba(255,255,255,0.08); color: var(--text); }
+  .btn-untick:disabled { opacity: 0.4; cursor: not-allowed; }
   .btn-clear {
     min-height: 36px; padding: 6px 14px; border-radius: 10px;
     background: transparent; color: var(--danger); border: 1px solid rgba(255,92,122,0.45);
@@ -123,7 +131,10 @@
   <section class="card" aria-labelledby="tk-title">
     <div class="card-head">
       <h2 id="tk-title">Tasks</h2>
-      <button class="btn-clear" id="clear-btn" type="button">Clear completed</button>
+      <div class="head-actions">
+        <button class="btn-untick" id="untick-btn" type="button">Untick all</button>
+        <button class="btn-clear" id="clear-btn" type="button">Clear completed</button>
+      </div>
     </div>
     <div class="add-row">
       <input type="text" id="task-input" placeholder="Add a moving task..." maxlength="200" aria-label="New task">
@@ -165,6 +176,7 @@
   var KEY = 'magratheaMoveTasks';
   var input = document.getElementById('task-input');
   var addBtn = document.getElementById('add-btn');
+  var untickBtn = document.getElementById('untick-btn');
   var clearBtn = document.getElementById('clear-btn');
   var list = document.getElementById('task-list');
   var tasks;
@@ -199,6 +211,7 @@
     document.getElementById('pct-meta').textContent = done + ' of ' + total + ' task' + (total === 1 ? '' : 's') + ' done';
     document.getElementById('bar-fill').style.width = pct + '%';
     document.getElementById('bar').setAttribute('aria-valuenow', pct);
+    untickBtn.disabled = done === 0;
     clearBtn.disabled = done === 0;
     clearBtn.textContent = done > 0 ? 'Clear completed (' + done + ')' : 'Clear completed';
   }
@@ -258,6 +271,15 @@
     input.focus();
   }
 
+  function untickAll() {
+    var changed = false;
+    tasks.forEach(function (t) {
+      if (t.done) { t.done = false; changed = true; }
+    });
+    if (!changed) return;
+    save(); render();
+  }
+
   function clearCompleted() {
     var remaining = tasks.filter(function (t) { return !t.done; });
     if (remaining.length === tasks.length) return;
@@ -266,6 +288,7 @@
   }
 
   addBtn.addEventListener('click', addTask);
+  untickBtn.addEventListener('click', untickAll);
   clearBtn.addEventListener('click', clearCompleted);
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); addTask(); }
