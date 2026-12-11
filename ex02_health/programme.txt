@@ -42,4 +42,4 @@ SLEEPING BETTER
 WHAT AI DOESN'T REPLACE
 Why see a professional before starting: The right knee has hurt on stairs for 2 weeks with no known cause. Only a doctor or physiotherapist can examine it, decide whether this activity is safe, and adjust or approve the plan. This plan must NOT be started until a professional has reviewed and approved it.
 Signs that should make me see one quickly: Knee swelling, warmth or redness; the knee locking, catching or giving way; inability to bear weight; pain at rest or at night; pain that worsens or spreads; numbness or tingling; fever; any chest pain, unusual breathlessness, dizziness or fainting during activity.
-AI answers that seemed too sure of themselves: Any statement about what is "causing" the knee pain, which exercises are "safe" for it, or exact durations/repetitions being right for this person — these are general suggestions only, not clinical judgments.
+AI answers that seemed too sure of themselves: "Seated leg extensions and calf raises at a counter are completely safe for your knee" — the AI stated exact exercises and durations as guaranteed safe without examining the knee.
